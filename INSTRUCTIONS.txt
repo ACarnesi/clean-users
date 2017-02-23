@@ -1,27 +1,22 @@
 These are the instructions for labtechs using this script in order to delete all unwanted User-Profiles on the local machine.
 
-
-	1. Log in to atectech (These instructions are specialized to work while the folder is located on the desktop of atectech
+	1. Log in to atectech 
 
 	2. Copy the entire "Clean-Users" folder to the desktop.
 
 	3. Open the "ExcludedUsers.txt" text document to be sure that every user not being deleted is listed there. (One name per line. The name corresponds to the directory name of the User Profile in C:\Users)
 	
-	4. Run Windows Powershell as administrator. (This script will not function if Powershell is not running with administrator privileges. 
-	
-	5. Copy the below line and paste it into powershell. (To paste into powershell, right click inside of the window. If you are using the Powershell ISE, you can use the standard ctrl+v)
+	4. Run the batch file within this folder.
 
-		Set-ExecutionPolicy unrestricted; cd C:\; .\users\atectech\desktop\clean-users\clean-users -excludedUsers (Get-Content -Path "C:\Users\atectech\Desktop\Clean-Users\ExcludedUsers.txt") | Remove-Wmiobject; Set-ExecutionPolicy restricted
+	5. Wait for the script to finish running (I am not sure if you will be able to work on installs/updates while this script is running. If you are, you may experience a large slow down in computer performance)	 
 	
-	6. Upon pressing enter and running the line, you will be prompted with a pop-up asking you if you are sure you want to change the execution policy. Select "Yes". When the program is finished, it will come up with an identical pop-up asking the same thing. Select "Yes" again. (It is recquired that we change the execution policy to unrestricted so that the script is allowed to run. The second pop-up is setting the execution policy back to restricted.)
-
-	7. Wait for the script to finish running (I am not sure if you will be able to work on installs/updates while this script is running. If you are, you may experience a large slow down in computer performance)	 
+	6. Read the console output to be sure there are no errors. 
 
 	7. The Script should now be finished.
 
-	8. Go to SystemProperties->AdvancedSystemSettings-UserProfileSettings to double check that all user names which were supposed to be deleted, have been deleted.
+	8. Navigate to SystemProperties->AdvancedSystemSettings-UserProfileSettings to double check that all user names which were supposed to be deleted, have been deleted.
 
-	9. Go to "C:\Users" to check that all Profile directories have been deleted. (There are sometimes folders that exist in the Users directory which have no link to a User Profile and are essentially just empty folders that can be deleted)
+	9. Navigate to "C:\Users" to check that all Profile directories have been deleted. (There are sometimes folders that exist in the Users directory which have no link to a User Profile and are essentially just empty folders that can be deleted)	
 	
 	10. Congratulations, you're finished.
 
